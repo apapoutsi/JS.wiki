@@ -115,3 +115,19 @@ The old variable is not necessary
 Reduce the whole get/set to one line
 
   pixel.setRed(pixel.getRed() * 2);
+
+## Loops With Expressions
+
+Previously, set red to 0 or 100 or 255 ... inflexible
+Now can express relative changes
+
+e.g. double the red value (set/get pattern):
+
+  pixel.setRed(pixel.getRed() * 2);
+
+e.g. halve the red value:
+
+  pixel.setRed(pixel.getRed() * 0.5);
+
+Before we could only express ideas like "set the red value to 200". Now we can express what new value we want in terms of the old value, like "triple the red value", or "set the red value to 75% of what it was".
+
