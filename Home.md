@@ -7,6 +7,10 @@ image.setZoom(20);                                       //-- set zoom option to
 print(image);                                                    //-- print image to the right, as usual
 
 
+<jas....
+
+kkafkk
+
 
 // pixel.setRed(255) Example
 pixel = image.getPixel(0, 0);                       //-- upper left pixel
