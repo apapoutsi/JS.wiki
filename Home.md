@@ -87,3 +87,31 @@ for (pixel: image) {
 
 print(image);
 
+## Image Expressions
+
+pixel.getRed() / pixel.getGreen() / pixel.getBlue()
+
+We have not used them until now, but there are three pixel functions that retrieve the red, green or blue value out of a pixel -- these will be very handy to use in expressions.
+
+pixel.getRed() -- retrieves the red value from a pixel
+
+pixel.getGreen() -- retrieves the green value
+
+pixel.getBlue() -- retrieves the blue value
+
+Combine pixel.getRed() and pixel.setRed()
+
+Suppose we want to double the red value of a pixel
+More realistic operation -- relative
+  // Doubles the pixel's red value
+
+  old = pixel.getRed();
+
+  pixel.setRed(old * 2);
+
+The pixel.getRed() can be combined with pixel.setRed(number) to operate on a pixel. For example, the above code snippet doubles the pixel's red value. The first line retrieves the red value from the pixel and stores that value in an variable named old. Say in this case that the red value is 50. The second line computes old * 2 (100 in this case), and sets that value back into the pixel as its new red value. The net effect is to double the red value of the pixel from 50 to 100.
+
+The old variable is not necessary
+Reduce the whole get/set to one line
+
+  pixel.setRed(pixel.getRed() * 2);
