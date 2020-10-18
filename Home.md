@@ -151,3 +151,58 @@ for (pixel: image) {
   pixel.setRed(pixel.getRed() * 10);
 }
 
+## Grayscale Images
+
+the RGB scale is calibrated so that when all three red/green/blue numbers of a pixel are equal, the pixel is a shade of gray. Making all the numbers equal, like red=50 green=50 blue=50 drains any bias towards red, green, or blue. If a pixel were red=50 green=75 blue=50 it would be a bit greenish, but making them all equal, it's not towards any particular hue. This works because the displays and other systems using RGB are calibrated so that the all-equal cases are on the black..gray..white spectrum.
+
+Red Liberty Example Problem
+ // Usually code combines setRed() with getRed(),
+  // but this code gets a value from one color
+  // and sets it into another color.
+  // Visual result: grayscale image, since
+  // red/blue/green are made equal for each pixel.
+
+image = new SimpleImage("liberty-red.jpg");
+for (pixel: image) {
+  pixel.setGreen(pixel.getRed());
+  pixel.setBlue(pixel.getRed());
+}
+print(image);
+
+## Converting Color To Grayscale
+
+* How to covert a regular color image to grayscale?
+* Problem: for each pixel, how dark/light is it (ignoring hue)
+* Choose a few pixels out of flowers.jpg, each in a row below
+* Q: which pixel is brightest? darkest?
+* We compute average for each pixel
+* Reminder: to average 3 numbers, add them up and divide by 3
+* average = (red + green + blue)/3
+* Average combines red/green/blue into one number
+* The average measures how bright the pixel is 0..255
+* Ignoring hue
+
+### Grayscale Conversion Example
+
+For this example, we'll write code to change the flowers.jpg image to grayscale, using the "average" strategy: for each pixel, compute the average of its red/green/blue values. This average number represents the brightness of the pixel 0..255. Then set the red, green, and blue values of the pixel to be that average number. The result is a grayscale version of the original color image. Once its working with flowers.jpg, try it with poppy.jpg or oranges.jpg. (Solution code available below)
+
+image = new SimpleImage("flowers.jpg");
+
+for (pixel: image) {
+avg = (pixel.getRed() + pixel.getGreen() + pixel.getBlue())/3;
+
+  pixel.setRed(avg);
+
+  pixel.setGreen(avg);
+
+  pixel.setBlue(avg);  
+
+}
+
+print(image);
+
+
+
+
+
+
