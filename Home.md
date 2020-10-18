@@ -131,3 +131,23 @@ e.g. halve the red value:
 
 Before we could only express ideas like "set the red value to 200". Now we can express what new value we want in terms of the old value, like "triple the red value", or "set the red value to 75% of what it was".
 
+## Image Puzzles
+The green and blue values are all just random values in the range 0..255 ("snow")
+The data of the real image is exclusively in the red values
+In addition, the red values have all been divided by 10 (dark)
+The green/blue snow is obscuring the real image
+Write code to recover the real image
+Solution code:
+// Strategy: zero out blue and green as they
+// are just garbage data.
+// Then scale red up by 10x to see the real
+// image in red.
+
+image = new SimpleImage("puzzle-gold.png");
+
+for (pixel: image) {
+  pixel.setGreen(0);
+  pixel.setBlue(0);
+  pixel.setRed(pixel.getRed() * 10);
+}
+
