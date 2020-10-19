@@ -241,15 +241,22 @@ The avg gives us a handy way to tell if a color is high relative to the others. 
 
 
 image = new SimpleImage("stop.jpg");
+
 for (pixel: image) {
+
   avg = (pixel.getRed() + pixel.getGreen() + pixel.getBlue())/3;
 
   if (pixel.getRed() > avg * 1.4) {
+
     pixel.setRed(0);
+
     pixel.setGreen(0);
+
     pixel.setBlue(255);
+
   }
 }
+
 print(image);
 
 
@@ -259,17 +266,19 @@ Challenge: write code to detect the red curb, (a) change it to medium gray red=1
 
 
 image = new SimpleImage("curb.jpg");
+
 for (pixel: image) {
+
   avg = (pixel.getRed() + pixel.getGreen() + pixel.getBlue())/3;
 
   if (pixel.getRed() > avg * 1.1) {
+
     pixel.setRed(avg);
+
     pixel.setGreen(avg);
+
     pixel.setBlue(avg);
+
   }
 }
 print(image);
-
-
-
-
