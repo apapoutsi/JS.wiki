@@ -35,6 +35,7 @@ Body 3 lines: set red, green, and blue all to 0
 For-loop runs those lines, once for each pixel
 What is the result? The result is a pure black rectangle. None of the original flower data is left; it all got changed to zeros.
 
+```javascript
 image = new SimpleImage("flowers.jpg");
 
 for (pixel: image) {
@@ -44,12 +45,13 @@ for (pixel: image) {
 }
 
 print(image);
-
+``` 
 
 ### Example 2
 For each pixel, set red and green to 255, blue to 0
 What is the result? Result is a solid yellow rectangle. The code overwrites the flower data, changing each pixel in the original image into a pure yellow pixel.
 
+```javascript
 image = new SimpleImage("flowers.jpg");
 
 for (pixel: image) {
@@ -59,33 +61,33 @@ for (pixel: image) {
 }
 
 print(image);
-
+``` 
 
 ### Example 3
 For each pixel, set red to 0
 What is the result? Look again at flowers.jpg.Yellow is made or red + green, so we know that the yellow parts of the image have high red and green values. So what happens if, for each pixel, we set red to 0? What are the RGB values for a typical pixel on the yellow flowers look like before this loop runs? What about after? The body code pixel.setRed(0); is run by the loop again and again, once for each pixel in the image. Since the yellow flowers are made with red + green light, setting the red to 0 for each pixel results is greenish flowers. The green leaves aren't changed much, since their red values were near 0 anyway.
 
-
+```javascript
 image = new SimpleImage("flowers.jpg");
-
 for (pixel: image) {
   pixel.setRed(0);
 }
-
 print(image);
+``` 
 
 ### Example 4
 For each pixel, set green and blue to 0
 The result is known as the "red channel"
 
+```javascript
 image = new SimpleImage("flowers.jpg");
-
 for (pixel: image) {
   pixel.setGreen(0);
   pixel.setBlue(0);
 }
 
 print(image);
+``` 
 
 ## Image Expressions
 
@@ -143,6 +145,7 @@ Solution code:
 // Then scale red up by 10x to see the real
 // image in red.
 
+```javascript
 image = new SimpleImage("puzzle-gold.png");
 
 for (pixel: image) {
@@ -150,6 +153,7 @@ for (pixel: image) {
   pixel.setBlue(0);
   pixel.setRed(pixel.getRed() * 10);
 }
+```
 
 ## Grayscale Images
 
@@ -162,12 +166,14 @@ Red Liberty Example Problem
   // Visual result: grayscale image, since
   // red/blue/green are made equal for each pixel.
 
+```javascript
 image = new SimpleImage("liberty-red.jpg");
 for (pixel: image) {
   pixel.setGreen(pixel.getRed());
   pixel.setBlue(pixel.getRed());
 }
 print(image);
+```
 
 ## Converting Color To Grayscale
 
@@ -186,21 +192,16 @@ print(image);
 
 For this example, we'll write code to change the flowers.jpg image to grayscale, using the "average" strategy: for each pixel, compute the average of its red/green/blue values. This average number represents the brightness of the pixel 0..255. Then set the red, green, and blue values of the pixel to be that average number. The result is a grayscale version of the original color image. Once its working with flowers.jpg, try it with poppy.jpg or oranges.jpg. (Solution code available below)
 
+```javascript
 image = new SimpleImage("flowers.jpg");
-
 for (pixel: image) {
 avg = (pixel.getRed() + pixel.getGreen() + pixel.getBlue())/3;
-
   pixel.setRed(avg);
-
   pixel.setGreen(avg);
-
   pixel.setBlue(avg);  
-
 }
-
 print(image);
-
+``` 
 
 
 ## Image Logic
@@ -208,8 +209,8 @@ print(image);
 ### If-Statement Syntax
 The if-statement has a true/false test which controls if some code is run or not. Here is an example if-statement shown inside a for-loop:
 
+```javascript
 image = new SimpleImage("flowers.jpg");
-
 for (pixel: image) {
   if (pixel.getRed() > 160) {
     pixel.setRed(0);
@@ -219,11 +220,13 @@ for (pixel: image) {
 }
 
 print(image);
+```
 
 ### If Color Example
 
 Goal: change the red sign to be blue
 
+```javascript
 image = new SimpleImage("stop.jpg");
 for (pixel: image) {
   if (pixel.getRed() > 160) {
@@ -233,52 +236,53 @@ for (pixel: image) {
   }
 }
 print(image);
+```
 
 ### The Problem With (red > 160) Test
 Trying to change the stop sign to be blue, the test (red > 160) gets both white and red areas. The problem with that approach is that the red value is high in two kinds of cases -- the red part of the sign we want, but also parts of the scene that are near white. Recall that pure white is (255, 255, 255), so in whitish areas, all three values are high, so our (red > 160) test gets those too -- the white letters inside the sign are a clear example of this problem. 
 
 The avg gives us a handy way to tell if a color is high relative to the others. A pixel is reddish if the red value is over the avg. So here the first pixel is reddish and the other two are not. Or in terms of code, the test will look like (pixel.getRed() > avg) -- this will add the "relative to the other colors" quality that the previous test was missing.
 
-
+```javascript
 image = new SimpleImage("stop.jpg");
-
 for (pixel: image) {
-
   avg = (pixel.getRed() + pixel.getGreen() + pixel.getBlue())/3;
-
   if (pixel.getRed() > avg * 1.4) {
-
     pixel.setRed(0);
-
     pixel.setGreen(0);
-
     pixel.setBlue(255);
-
   }
 }
-
 print(image);
-
+``` 
 
 ### Color Avg Test Example - Curb
 
 Challenge: write code to detect the red curb, (a) change it to medium gray red=120 green=120 blue=120. (b) change just the red curb to be grayscale, which will look more realistic. Rather than changing the whole image to grayscale, we change just the red areas. Recall that the algorithm to change grayscale is to set red/green/blue values all to be the average value.
 
+```javascript
 
 image = new SimpleImage("curb.jpg");
-
 for (pixel: image) {
-
   avg = (pixel.getRed() + pixel.getGreen() + pixel.getBlue())/3;
-
   if (pixel.getRed() > avg * 1.1) {
-
     pixel.setRed(avg);
-
     pixel.setGreen(avg);
-
     pixel.setBlue(avg);
-
   }
 }
 print(image);
+```
+
+# Image Bluescreen
+* Two images: image and back
+* if-statement / avg -- detects red as usual
+* Inside if:
+* --1. Figure out x,y of pixel
+* --2. Get pixel2 from back image (at x,y)
+* --3. Make pixel the same as pixel2
+* -- i.e. copy over red/green/blue values
+
+
+
+```javascript
