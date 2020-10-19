@@ -275,6 +275,7 @@ print(image);
 ```
 
 # Image Bluescreen
+
 * Two images: image and back
 * if-statement / avg -- detects red as usual
 * Inside if:
@@ -283,6 +284,45 @@ print(image);
 * --3. Make pixel the same as pixel2
 * -- i.e. copy over red/green/blue values
 
-
+### Example 1
 
 ```javascript
+image = new SimpleImage("stop.jpg");
+back = new SimpleImage("leaves.jpg");
+
+for (pixel: image) {
+  avg = (pixel.getRed() + pixel.getGreen() + pixel.getBlue())/3;
+  if (pixel.getRed() > avg * 1.5) {
+    x = pixel.getX();
+    y = pixel.getY();
+    pixel2 = back.getPixel(x, y);
+    pixel.setRed(pixel2.getRed());
+    pixel.setGreen(pixel2.getGreen());
+    pixel.setBlue(pixel2.getBlue());
+  }
+}
+print(image);
+``` 
+
+### Example 2: Abby Bluescreen
+
+```javascript
+// Here the pixel2 = ... computation is shortened to one line
+image = new SimpleImage("abby.jpg");
+back = new SimpleImage("leaves.jpg");
+
+for (pixel: image) {
+  avg = (pixel.getRed() + pixel.getGreen() + pixel.getBlue())/3;
+  // your code here
+  if (pixel.getGreen() > avg * 1.05) {
+    // 1. Get pixel2 from back image at same x,y (one line)
+    pixel2 = back.getPixel(pixel.getX(), pixel.getY());
+
+    // 2. Copy pixel2 over to pixel
+    pixel.setRed(pixel2.getRed());
+    pixel.setGreen(pixel2.getGreen());
+    pixel.setBlue(pixel2.getBlue());
+  }
+}
+print(image);
+```
