@@ -203,6 +203,73 @@ print(image);
 
 
 
+## Image Logic
+
+### If-Statement Syntax
+The if-statement has a true/false test which controls if some code is run or not. Here is an example if-statement shown inside a for-loop:
+
+image = new SimpleImage("flowers.jpg");
+
+for (pixel: image) {
+  if (pixel.getRed() > 160) {
+    pixel.setRed(0);
+    pixel.setGreen(0);
+    pixel.setBlue(0);
+  }
+}
+
+print(image);
+
+### If Color Example
+
+Goal: change the red sign to be blue
+
+image = new SimpleImage("stop.jpg");
+for (pixel: image) {
+  if (pixel.getRed() > 160) {
+    pixel.setRed(0);
+    pixel.setGreen(0);
+    pixel.setBlue(255);
+  }
+}
+print(image);
+
+### The Problem With (red > 160) Test
+Trying to change the stop sign to be blue, the test (red > 160) gets both white and red areas. The problem with that approach is that the red value is high in two kinds of cases -- the red part of the sign we want, but also parts of the scene that are near white. Recall that pure white is (255, 255, 255), so in whitish areas, all three values are high, so our (red > 160) test gets those too -- the white letters inside the sign are a clear example of this problem. 
+
+The avg gives us a handy way to tell if a color is high relative to the others. A pixel is reddish if the red value is over the avg. So here the first pixel is reddish and the other two are not. Or in terms of code, the test will look like (pixel.getRed() > avg) -- this will add the "relative to the other colors" quality that the previous test was missing.
+
+
+image = new SimpleImage("stop.jpg");
+for (pixel: image) {
+  avg = (pixel.getRed() + pixel.getGreen() + pixel.getBlue())/3;
+
+  if (pixel.getRed() > avg * 1.4) {
+    pixel.setRed(0);
+    pixel.setGreen(0);
+    pixel.setBlue(255);
+  }
+}
+print(image);
+
+
+### Color Avg Test Example - Curb
+
+Challenge: write code to detect the red curb, (a) change it to medium gray red=120 green=120 blue=120. (b) change just the red curb to be grayscale, which will look more realistic. Rather than changing the whole image to grayscale, we change just the red areas. Recall that the algorithm to change grayscale is to set red/green/blue values all to be the average value.
+
+
+image = new SimpleImage("curb.jpg");
+for (pixel: image) {
+  avg = (pixel.getRed() + pixel.getGreen() + pixel.getBlue())/3;
+
+  if (pixel.getRed() > avg * 1.1) {
+    pixel.setRed(avg);
+    pixel.setGreen(avg);
+    pixel.setBlue(avg);
+  }
+}
+print(image);
+
 
 
 
