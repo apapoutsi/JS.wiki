@@ -51,6 +51,7 @@ print(image);
 For each pixel, set red and green to 255, blue to 0
 What is the result? Result is a solid yellow rectangle. The code overwrites the flower data, changing each pixel in the original image into a pure yellow pixel.
 
+
 ```javascript
 image = new SimpleImage("flowers.jpg");
 
