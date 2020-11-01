@@ -461,6 +461,52 @@ for (row: table) {
 ```
 
 
+## Table Counting
+
+Three things to do counting:
+1. Create a count variable and set it to 0 before the loop
+count = 0;
+2. Inside the if-statement, increase count by 1
+count = count + 1;
+--Above increases the value in count by 1 (if if-test is true)
+--Evaluates the right hand side, then stores into variable (=)
+3. Print the final value stored in count after the loop
+print("count:", count);
 
 
+How many boy names begin with "A"?
 
+```javascript
+
+table = new SimpleTable("baby-2010.csv");
+count = 0;
+for (row: table) {
+  if (row.getField("name").startsWith("A") &&
+  row.getField("gender") == "boy")
+  {
+   // print(row);
+    count = count + 1;  // increases the value in count by 1
+  }
+}
+print("count:", count);
+```
+
+
+```javascript
+```
+```javascript
+```
+```javascript
+```
+```javascript
+```
+```javascript
+```
+```javascript
+```
+```javascript
+```
+```javascript
+```
+```javascript
+```
