@@ -491,18 +491,172 @@ for (row: table) {
 print("count:", count);
 ```
 
+## Table Counting Multiple
+
+* Count multiple things in the loop
+* Have multiple counters:
+* count1 = 0; // boy counter
+* count2 = 0; // girl counter
+* Series of if-statements inside the loop (our official form)
+* --x = x + 1; -- within if-statement, correct variable
+* --Note the if-statements are not nested (more complex)
+* After the loop, print both counters
+
+
+Do more boy or girl names end with "y"? 
 
 ```javascript
+table = new SimpleTable("baby-2010.csv");
+
+count1 = 0;  // boy counter
+count2 = 0;  // girl counter
+for (row: table) {
+
+  if (row.getField("name").endsWith("y") &&
+      row.getField("gender") == "boy") {
+    count1 = count1 + 1;
+  }
+
+  if (row.getField("name").endsWith("y") &&
+      row.getField("gender") == "girl") {
+    count2 = count2 + 1;
+  }
+
+}
+print("boy count:", count1);
+print("girl count:", count2);
 ```
+
+Names ending in a, i o?
+
+
 ```javascript
+table = new SimpleTable("baby-2010.csv");
+
+count1 = 0;
+count2 = 0;
+count3 = 0;
+for (row: table) {
+
+  if (row.getField("name").endsWith("a")) {
+    count1 = count1 + 1;
+  }
+
+  if (row.getField("name").endsWith("i")) {
+    count2 = count2 + 1;
+  }
+  
+  if (row.getField("name").endsWith("o")) {
+    count3 = count3 + 1;
+  }
+
+}
+print("a count:", count1);
+print("i count:", count2);
+print("o count:", count3);
 ```
+
+count 3x sodas
+
 ```javascript
+table = new SimpleTable("survey-2012.csv");
+table.convertToLowerCase();
+
+count1 = 0;
+count2 = 0;
+count3 = 0;
+for (row: table) {
+
+  if (row.getField("soda") == "sprite") {
+    count1 = count1 + 1;
+  }
+
+  if (row.getField("soda") == "dr pepper") {
+    count2 = count2 + 1;
+  }
+  
+  if (row.getField("soda") == "coke") {
+    count3 = count3 + 1;
+  }
+
+}
+print("sprite count:", count1);
+print("dr pepper count:", count2);
+print("coke count:", count3);
 ```
+
+count 3x sodas, including diet
+
 ```javascript
+table = new SimpleTable("survey-2012.csv");
+table.convertToLowerCase();
+count1 = 0;
+count2 = 0;
+count3 = 0;
+for (row: table) {
+
+  if (row.getField("soda") == "sprite" ||
+      row.getField("soda") == "diet sprite") {
+    count1 = count1 + 1;
+  }
+
+  if (row.getField("soda") == "dr pepper" ||
+      row.getField("soda") == "diet dr pepper") {
+    count2 = count2 + 1;
+  }
+  
+  if (row.getField("soda") == "coke" ||
+      row.getField("soda") == "diet coke") {
+    count3 = count3 + 1;
+  }
+}
+print("sprite + diet count:", count1);
+print("dr pepper + diet count:", count2);
+print("coke + diet count:", count3);
 ```
+
+Count soccer vs. football
+
 ```javascript
+table = new SimpleTable("survey-2012.csv");
+table.convertToLowerCase();
+count1 = 0;
+count2 = 0;
+for (row: table) {
+
+  if (row.getField("sport") == "soccer") {
+    count1 = count1 + 1;
+  }
+
+  if (row.getField("sport") == "football") {
+    count2 = count2 + 1;
+  }
+}
+print("soccer count:", count1);
+print("football count:", count2);
 ```
+
+Soccer count, separate out male and female
+
 ```javascript
+table = new SimpleTable("survey-2012.csv");
+table.convertToLowerCase();
+count1 = 0;
+count2 = 0;
+for (row: table) {
+
+  if (row.getField("sport") == "soccer" &&
+      row.getField("gender") == "male") {
+    count1 = count1 + 1;
+  }
+
+  if (row.getField("sport") == "soccer"  &&
+      row.getField("gender") == "female") {
+    count2 = count2 + 1;
+  }
+}
+print("soccer male:", count1);
+print("soccer female:", count2);
 ```
 ```javascript
 ```
