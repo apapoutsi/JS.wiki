@@ -348,4 +348,119 @@ for (pixel: image) {
 print(image);
 ``` 
 
+## Table Code
+
+```javascript
+table = new SimpleTable("baby-2010.csv");
+
+for (row: table) {
+  print(row);
+}
+```
+
+## Table startsWith endsWith
+
+Here we can look at all the names beginning with "Ab".
+
+```javascript
+table = new SimpleTable("baby-2010.csv");
+for (row: table) {
+  if (row.getField("name").startsWith("Ab")) {
+    print(row);
+  }
+}
+```
+
+## Table Boolean Logic
+
+* and && (two ampersands)
+* or || (two vertical bars)
+* not ! (exclamation mark, we're not doing this one)
+
+### Boolean Logic Example 1
+
+```javascript
+table = new SimpleTable("baby-2010.csv");
+for (row: table) {
+  if (row.getField("name").startsWith("A") &&
+      row.getField("name").endsWith("y")) {
+    print(row);
+  }
+}
+```
+### Boolean Logic Example 2
+
+Name starts with "A" and rank is <= 50
+
+
+```javascript
+table = new SimpleTable("baby-2010.csv");
+for (row: table) {
+  if (row.getField("name").startsWith("A") &&
+  row.getField("rank") <= 50)
+  {
+    print(row);
+  }
+}
+```
+
+### Boolean Logic Example 3
+
+Name starts with "X" or name starts with "Y" or name starts with "Z"
+
+
+```javascript
+table = new SimpleTable("baby-2010.csv");
+for (row: table) {
+ if (row.getField("name").startsWith("X") ||
+ row.getField("name").startsWith("Y") ||
+ row.getField("name").startsWith("Z") )
+  {
+    print(row);
+  }
+}
+```
+
+1. name starts with "Ab" or name starts with "Ac"
+
+```javascript
+table = new SimpleTable("baby-2010.csv");
+for (row: table) {
+  if (row.getField("name").startsWith("Ab") ||
+      row.getField("name").startsWith("Ac"))
+      {
+    print(row);
+  }
+}
+```
+
+3. name starts with "O" and name ends with "a"
+
+```javascript
+table = new SimpleTable("baby-2010.csv");
+for (row: table) {
+  if (row.getField("name").startsWith("O") &&
+      row.getField("name").endsWith("a"))
+      {
+    print(row);
+  }
+}
+```
+
+5. name ends with "a" and gender is "boy"
+
+```javascript
+table = new SimpleTable("baby-2010.csv");
+for (row: table) {
+  if (row.getField("name").endsWith("a") &&
+      row.getField("gender") == "boy" )
+      {
+    print(row);
+  }
+}
+```
+
+
+
+
 
